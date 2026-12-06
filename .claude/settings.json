@@ -11,5 +11,8 @@
         ]
       }
     ]
+  },
+  "enabledPlugins": {
+    "playwright@anthropic-plugin-directory": true
   }
 }

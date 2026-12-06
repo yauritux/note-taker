@@ -43,15 +43,15 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Scripts
 
-| Command              | Description                                  |
-| -------------------- | -------------------------------------------- |
-| `bun run dev`        | Start the dev server on :3000                |
-| `bun run build`      | Production build                             |
-| `bun run start`      | Start the production server                  |
-| `bun run lint`       | Run ESLint                                   |
-| `bun run format`     | Format the code with oxfmt                   |
-| `bun run db:migrate` | Run database migrations (optional)           |
-| `bunx tsc --noEmit`  | Type-check                                   |
+| Command              | Description                        |
+| -------------------- | ---------------------------------- |
+| `bun run dev`        | Start the dev server on :3000      |
+| `bun run build`      | Production build                   |
+| `bun run start`      | Start the production server        |
+| `bun run lint`       | Run ESLint                         |
+| `bun run format`     | Format the code with oxfmt         |
+| `bun run db:migrate` | Run database migrations (optional) |
+| `bunx tsc --noEmit`  | Type-check                         |
 
 ## Database
 

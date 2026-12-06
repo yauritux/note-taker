@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 :root {
   --background: #ffffff;
@@ -32,19 +32,19 @@ body {
   }
   /* Viewer renders note headings one level down; data-level keeps the editor's look. */
   & h1,
-  & [data-level="1"] {
+  & [data-level='1'] {
     font-size: var(--text-3xl);
     font-weight: 700;
     line-height: 1.2;
   }
   & h2,
-  & [data-level="2"] {
+  & [data-level='2'] {
     font-size: var(--text-2xl);
     font-weight: 600;
     line-height: 1.25;
   }
   & h3,
-  & [data-level="3"] {
+  & [data-level='3'] {
     font-size: var(--text-xl);
     font-weight: 600;
     line-height: 1.3;

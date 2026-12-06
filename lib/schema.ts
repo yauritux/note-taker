@@ -1,8 +1,8 @@
 // Creates missing tables: better-auth's first (via its migrator), then notes (FKs "user").
 // Kept out of db.ts to avoid a db.ts <-> auth.ts import cycle.
-import { getMigrations } from "better-auth/db/migration";
-import { auth } from "@/lib/auth";
-import { db, NOTES_DDL } from "@/lib/db";
+import { getMigrations } from 'better-auth/db/migration';
+import { auth } from '@/lib/auth';
+import { db, NOTES_DDL } from '@/lib/db';
 
 const globalForSchema = globalThis as unknown as { schemaReady?: Promise<void> };
 

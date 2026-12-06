@@ -33,61 +33,61 @@ better-auth requires the following core schema. Column names are **camelCase** (
 
 #### `user`
 
-| Column          | Type    | Constraints        | Description                        |
-| --------------- | ------- | ------------------ | ---------------------------------- |
-| `id`            | TEXT    | PRIMARY KEY        | Unique user identifier             |
-| `name`          | TEXT    | NOT NULL           | Display name                       |
-| `email`         | TEXT    | NOT NULL, UNIQUE   | Email address used to sign in      |
-| `emailVerified` | INTEGER | NOT NULL           | Boolean: whether email is verified |
-| `image`         | TEXT    |                    | Avatar URL (optional)              |
-| `createdAt`     | DATE    | NOT NULL           | Account creation time              |
-| `updatedAt`     | DATE    | NOT NULL           | Last update time                   |
+| Column          | Type    | Constraints      | Description                        |
+| --------------- | ------- | ---------------- | ---------------------------------- |
+| `id`            | TEXT    | PRIMARY KEY      | Unique user identifier             |
+| `name`          | TEXT    | NOT NULL         | Display name                       |
+| `email`         | TEXT    | NOT NULL, UNIQUE | Email address used to sign in      |
+| `emailVerified` | INTEGER | NOT NULL         | Boolean: whether email is verified |
+| `image`         | TEXT    |                  | Avatar URL (optional)              |
+| `createdAt`     | DATE    | NOT NULL         | Account creation time              |
+| `updatedAt`     | DATE    | NOT NULL         | Last update time                   |
 
 #### `session`
 
-| Column      | Type | Constraints                    | Description                         |
-| ----------- | ---- | ------------------------------ | ----------------------------------- |
-| `id`        | TEXT | PRIMARY KEY                    | Unique session identifier           |
-| `expiresAt` | DATE | NOT NULL                       | Session expiry time                 |
-| `token`     | TEXT | NOT NULL, UNIQUE               | Session token (stored in cookie)    |
-| `createdAt` | DATE | NOT NULL                       | Session creation time               |
-| `updatedAt` | DATE | NOT NULL                       | Last update time                    |
-| `ipAddress` | TEXT |                                | Client IP address (optional)        |
-| `userAgent` | TEXT |                                | Client user agent (optional)        |
-| `userId`    | TEXT | NOT NULL, FK → `user.id`       | Owning user (cascade on delete)     |
+| Column      | Type | Constraints              | Description                      |
+| ----------- | ---- | ------------------------ | -------------------------------- |
+| `id`        | TEXT | PRIMARY KEY              | Unique session identifier        |
+| `expiresAt` | DATE | NOT NULL                 | Session expiry time              |
+| `token`     | TEXT | NOT NULL, UNIQUE         | Session token (stored in cookie) |
+| `createdAt` | DATE | NOT NULL                 | Session creation time            |
+| `updatedAt` | DATE | NOT NULL                 | Last update time                 |
+| `ipAddress` | TEXT |                          | Client IP address (optional)     |
+| `userAgent` | TEXT |                          | Client user agent (optional)     |
+| `userId`    | TEXT | NOT NULL, FK → `user.id` | Owning user (cascade on delete)  |
 
 #### `account`
 
 Links a user to an authentication method. For email/password sign-in, `providerId` is `credential` and the hashed password is stored in `password`.
 
-| Column                  | Type | Constraints              | Description                                   |
-| ----------------------- | ---- | ------------------------ | --------------------------------------------- |
-| `id`                    | TEXT | PRIMARY KEY              | Unique account identifier                     |
+| Column                  | Type | Constraints              | Description                                         |
+| ----------------------- | ---- | ------------------------ | --------------------------------------------------- |
+| `id`                    | TEXT | PRIMARY KEY              | Unique account identifier                           |
 | `accountId`             | TEXT | NOT NULL                 | Account ID at the provider (user ID for credential) |
-| `providerId`            | TEXT | NOT NULL                 | Provider ID (e.g. `credential`, `github`)     |
-| `userId`                | TEXT | NOT NULL, FK → `user.id` | Owning user (cascade on delete)               |
-| `accessToken`           | TEXT |                          | OAuth access token (optional)                 |
-| `refreshToken`          | TEXT |                          | OAuth refresh token (optional)                |
-| `idToken`               | TEXT |                          | OIDC ID token (optional)                      |
-| `accessTokenExpiresAt`  | DATE |                          | Access token expiry (optional)                |
-| `refreshTokenExpiresAt` | DATE |                          | Refresh token expiry (optional)               |
-| `scope`                 | TEXT |                          | OAuth scopes granted (optional)               |
-| `password`              | TEXT |                          | Hashed password (credential provider only)    |
-| `createdAt`             | DATE | NOT NULL                 | Creation time                                 |
-| `updatedAt`             | DATE | NOT NULL                 | Last update time                              |
+| `providerId`            | TEXT | NOT NULL                 | Provider ID (e.g. `credential`, `github`)           |
+| `userId`                | TEXT | NOT NULL, FK → `user.id` | Owning user (cascade on delete)                     |
+| `accessToken`           | TEXT |                          | OAuth access token (optional)                       |
+| `refreshToken`          | TEXT |                          | OAuth refresh token (optional)                      |
+| `idToken`               | TEXT |                          | OIDC ID token (optional)                            |
+| `accessTokenExpiresAt`  | DATE |                          | Access token expiry (optional)                      |
+| `refreshTokenExpiresAt` | DATE |                          | Refresh token expiry (optional)                     |
+| `scope`                 | TEXT |                          | OAuth scopes granted (optional)                     |
+| `password`              | TEXT |                          | Hashed password (credential provider only)          |
+| `createdAt`             | DATE | NOT NULL                 | Creation time                                       |
+| `updatedAt`             | DATE | NOT NULL                 | Last update time                                    |
 
 #### `verification`
 
 Stores short-lived tokens (email verification, password reset, etc.).
 
-| Column       | Type | Constraints | Description                      |
-| ------------ | ---- | ----------- | -------------------------------- |
-| `id`         | TEXT | PRIMARY KEY | Unique identifier                |
-| `identifier` | TEXT | NOT NULL    | What the token is for            |
-| `value`      | TEXT | NOT NULL    | Token value                      |
-| `expiresAt`  | DATE | NOT NULL    | Expiry time                      |
-| `createdAt`  | DATE | NOT NULL    | Creation time                    |
-| `updatedAt`  | DATE | NOT NULL    | Last update time                 |
+| Column       | Type | Constraints | Description           |
+| ------------ | ---- | ----------- | --------------------- |
+| `id`         | TEXT | PRIMARY KEY | Unique identifier     |
+| `identifier` | TEXT | NOT NULL    | What the token is for |
+| `value`      | TEXT | NOT NULL    | Token value           |
+| `expiresAt`  | DATE | NOT NULL    | Expiry time           |
+| `createdAt`  | DATE | NOT NULL    | Creation time         |
+| `updatedAt`  | DATE | NOT NULL    | Last update time      |
 
 #### Creating the auth tables
 
@@ -140,8 +140,8 @@ The editor is configured to strictly enforce the requested formatting capabiliti
 ### 4.1 Allowed Extensions
 
 ```typescript
-import { useEditor } from '@tiptap/react'
-import StarterKit from '@tiptap/starter-kit'
+import { useEditor } from '@tiptap/react';
+import StarterKit from '@tiptap/starter-kit';
 
 const editor = useEditor({
   extensions: [
@@ -160,7 +160,7 @@ const editor = useEditor({
   editorProps: {
     // Add custom Tailwind classes for the editor content if needed
   },
-})
+});
 ```
 
 ### 4.2 Toolbar UI
@@ -177,20 +177,20 @@ Built using the Next.js App Router.
 
 ### 5.1 Public Routes
 
-| Route                | Description                                                                                                                         |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Route                | Description                                                                                                                                                        |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `/authenticate`      | Single email + password form (sign in or sign up) calling the better-auth client (`authClient.signIn.email` / `authClient.signUp.email`). better-auth ships no UI. |
-| `/share/[slug]`      | Public read-only view of a shared note. Renders the TipTap JSON using `@tiptap/react`'s `EditorContent` with `editable: false`.     |
-| `/api/auth/[...all]` | better-auth route handler (sign-in, sign-up, sign-out, session). See Section 7.                                                     |
+| `/share/[slug]`      | Public read-only view of a shared note. Renders the TipTap JSON using `@tiptap/react`'s `EditorContent` with `editable: false`.                                    |
+| `/api/auth/[...all]` | better-auth route handler (sign-in, sign-up, sign-out, session). See Section 7.                                                                                    |
 
 ### 5.2 Protected Routes (Requires Authentication)
 
-| Route         | Description                                                                                   |
-| ------------- | --------------------------------------------------------------------------------------------- |
-| `/dashboard`  | Dashboard. Lists all notes owned by the authenticated user: title, updated date, public/private status. `/` redirects here (`next.config.ts`). |
-| `/notes/new`  | Form with a title input and the TipTap editor; submitting calls `createNote` and returns to `/dashboard`. |
-| `/notes/[id]` | Read-only view of the note with Edit, Delete (confirmation `<dialog>`) and, later, a "Share" toggle. |
-| `/notes/[id]/edit` | Title input and TipTap editor pre-filled with the note; submitting calls `updateNote`. |
+| Route              | Description                                                                                                                                    |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/dashboard`       | Dashboard. Lists all notes owned by the authenticated user: title, updated date, public/private status. `/` redirects here (`next.config.ts`). |
+| `/notes/new`       | Form with a title input and the TipTap editor; submitting calls `createNote` and returns to `/dashboard`.                                      |
+| `/notes/[id]`      | Read-only view of the note with Edit, Delete (confirmation `<dialog>`) and, later, a "Share" toggle.                                           |
+| `/notes/[id]/edit` | Title input and TipTap editor pre-filled with the note; submitting calls `updateNote`.                                                         |
 
 ## 6. API & Server Actions
 
@@ -202,12 +202,12 @@ A singleton database connection is established in a shared utility file and shar
 
 ```typescript
 // lib/db.ts
-import { Database } from 'bun:sqlite'
+import { Database } from 'bun:sqlite';
 
 // Bun's SQLite is synchronous and highly performant
-export const db = new Database('data/notes.db', { create: true })
-db.exec('PRAGMA foreign_keys = ON;')
-db.exec('PRAGMA journal_mode = WAL;')
+export const db = new Database('data/notes.db', { create: true });
+db.exec('PRAGMA foreign_keys = ON;');
+db.exec('PRAGMA journal_mode = WAL;');
 ```
 
 ### 6.2 Core Server Actions
@@ -224,24 +224,24 @@ All actions must verify the user via better-auth's server-side session helper to
 #### Example Raw SQL Action
 
 ```typescript
-'use server'
+'use server';
 
-import { db } from '@/lib/db'
-import { auth } from '@/lib/auth' // better-auth instance
-import { headers } from 'next/headers'
+import { db } from '@/lib/db';
+import { auth } from '@/lib/auth'; // better-auth instance
+import { headers } from 'next/headers';
 
 export async function updateNoteAction(noteId: string, title: string, content: object) {
-  const session = await auth.api.getSession({ headers: await headers() })
-  if (!session) throw new Error('Unauthorized')
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) throw new Error('Unauthorized');
 
   // Parameterized query to prevent SQL injection
   const stmt = db.prepare(`
     UPDATE notes
     SET title = ?, content = ?, updated_at = datetime('now')
     WHERE id = ? AND user_id = ?
-  `)
+  `);
 
-  stmt.run(title, JSON.stringify(content), noteId, session.user.id)
+  stmt.run(title, JSON.stringify(content), noteId, session.user.id);
 }
 ```
 
@@ -255,9 +255,9 @@ export async function updateNoteAction(noteId: string, title: string, content: o
 
 ```typescript
 // lib/auth.ts
-import { betterAuth } from 'better-auth'
-import { nextCookies } from 'better-auth/next-js'
-import { db } from '@/lib/db'
+import { betterAuth } from 'better-auth';
+import { nextCookies } from 'better-auth/next-js';
+import { db } from '@/lib/db';
 
 export const auth = betterAuth({
   database: db,
@@ -265,7 +265,7 @@ export const auth = betterAuth({
     enabled: true,
   },
   plugins: [nextCookies()], // lets Server Actions set auth cookies; keep last
-})
+});
 ```
 
 Required environment variables (in `.env`, never committed):
@@ -277,19 +277,19 @@ Required environment variables (in `.env`, never committed):
 
 ```typescript
 // app/api/auth/[...all]/route.ts
-import { auth } from '@/lib/auth'
-import { toNextJsHandler } from 'better-auth/next-js'
+import { auth } from '@/lib/auth';
+import { toNextJsHandler } from 'better-auth/next-js';
 
-export const { GET, POST } = toNextJsHandler(auth)
+export const { GET, POST } = toNextJsHandler(auth);
 ```
 
 ### 7.3 Client
 
 ```typescript
 // lib/auth-client.ts
-import { createAuthClient } from 'better-auth/react'
+import { createAuthClient } from 'better-auth/react';
 
-export const authClient = createAuthClient()
+export const authClient = createAuthClient();
 ```
 
 ### 7.4 Route Protection & Authorization

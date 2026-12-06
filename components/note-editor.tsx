@@ -148,6 +148,9 @@ function Toolbar({ editor }: { editor: Editor }) {
               aria-label={item.label}
               title={item.label}
               aria-pressed={item.isActive ? active[item.label] : undefined}
+              // Keep focus in the editor on mouse clicks; otherwise keystrokes typed right
+              // after the click land on the button until focus() restores it a frame later.
+              onMouseDown={(e) => e.preventDefault()}
               onClick={() => item.run(editor)}
               className='min-w-8 rounded-md px-2 py-1 font-mono text-xs font-semibold text-neutral-700 transition-colors hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-foreground aria-pressed:bg-foreground aria-pressed:text-background dark:text-neutral-300 dark:hover:bg-neutral-800'
             >

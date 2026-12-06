@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Note Taker
 
-## Getting Started
+A note-taking web app with rich-text notes and public share links.
 
-First, run the development server:
+## Tech stack
+
+- [Bun](https://bun.sh): runtime and package manager
+- [Next.js 16](https://nextjs.org) (App Router), React 19, TypeScript (strict)
+- Tailwind CSS v4
+- [better-auth](https://www.better-auth.com) (email/password)
+- [TipTap v3](https://tiptap.dev) rich-text editor
+- SQLite via `bun:sqlite`
+- zod
+
+## Prerequisites
+
+- [Bun](https://bun.sh) installed
+
+## Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create a `.env` file in the project root:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+BETTER_AUTH_SECRET=<random string, 32+ chars>
+BETTER_AUTH_URL=http://localhost:3000
+# Optional, defaults to data/notes.db
+DB_PATH=data/notes.db
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Development
 
-## Learn More
+```bash
+bun run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open [http://localhost:3000](http://localhost:3000).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+> The app has to run on the Bun runtime because it uses `bun:sqlite`. The scripts already call `bun --bun next ...`, so don't start it with `npm` or `node`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Scripts
 
-## Deploy on Vercel
+| Command              | Description                                  |
+| -------------------- | -------------------------------------------- |
+| `bun run dev`        | Start the dev server on :3000                |
+| `bun run build`      | Production build                             |
+| `bun run start`      | Start the production server                  |
+| `bun run lint`       | Run ESLint                                   |
+| `bun run format`     | Format the code with oxfmt                   |
+| `bun run db:migrate` | Run database migrations (optional)           |
+| `bunx tsc --noEmit`  | Type-check                                   |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Database
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Tables are created automatically when the server starts (`instrumentation.ts` → `lib/schema.ts`). You can also run `bun run db:migrate` by hand.
+
+`@better-auth/cli` doesn't work here because it can't load `bun:sqlite`, so migrations run through `scripts/migrate.ts` instead.
+
+## Project structure
+
+- `app/`: routes (App Router), Server Actions
+- `components/`: UI components (editor, renderer, header)
+- `lib/`: database, auth, session helpers, note queries
+- `scripts/`: maintenance scripts (migrations)
+- `proxy.ts`: optimistic auth redirect for protected routes
+
+See [`SPEC.md`](SPEC.md) for the full design: schema, routes, and security rules.
+
+## Deployment
+
+You need a host with the Bun runtime and a writable filesystem for the SQLite file:
+
+```bash
+bun install
+bun run build
+bun run start
+```
